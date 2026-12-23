@@ -59,14 +59,16 @@ def countries():
     people = fetch("crim_pris_age", ["age", "sex", "unit"])
     places = fetch("crim_pris_cap", ["indic_cr", "unit"])
     status = fetch("crim_pris_tri", ["leg_stat", "unit"])
-    out = []
+    out, adjusted = [], []
     for geo, y in sorted({k[:2] for k in people}, key=lambda k: (COUNTRIES[k[0]], k[1])):
         n = people.get((geo, y, "TOTAL", "T", "NR"))
         if n is None:
             continue
         women, adult, young = (people.get((geo, y, a, "F", "NR")) for a in ("TOTAL", "ADULT", "JUVENILE"))
-        if women is not None and adult is not None and women < adult:  # Portugal 2016-2018: the total holds juveniles only
-            women = adult + (young or 0)
+        # Eurostat's total leaves out girls in many years to 2012, and holds girls only for Portugal in 2016-2018
+        if women is not None and adult is not None and young and women < adult + young:
+            women = adult + young
+            adjusted.append((geo, y))
         held, capacity = places.get((geo, y, "PRIS_ACT_CAP", "NR")), places.get((geo, y, "PRIS_OFF_CAP", "NR"))
         before, sentenced = status.get((geo, y, "TRI_PRE", "NR")), status.get((geo, y, "TRI_SPSD", "NR"))
         assert held is None or abs(held / n - 1) < 0.05, (geo, y, n, held)
@@ -82,6 +84,8 @@ def countries():
                     "women": whole(women), "women_share": share(women, n),
                     "held_before_trial": whole(before), "held_before_trial_share": before_share,
                     "official_capacity": whole(capacity), "occupancy_rate": share(held, capacity)})
+    print(f"girls or adult women added to the women's total in {len(adjusted)} country-years: "
+          + ", ".join(sorted({str(y) for _, y in adjusted})))
     return out
 
 

@@ -42,7 +42,7 @@ Liechtenstein: Eurostat notes that longer-term imprisonments are usually carried
 ## Changes made
 
 - Codes replaced by country names; tables joined on country and year; rows kept only where there is a total number of prisoners (North Macedonia has none for 2008-2015 and 2018-2021).
-- Women: Eurostat's total for women and girls. For Portugal in 2016-2018 that total holds juveniles only (20, 23 and 25), so adults and juveniles are added instead.
+- Women: Eurostat's total for women and girls, or adults plus juveniles where the total is smaller than their sum (about 100 country-years, mostly 2009-2012, when the total equals adult women only). For Portugal in 2016-2018 that total holds juveniles only (20, 23 and 25), so adults and juveniles are added instead.
 - Occupancy: persons held in crim_pris_cap divided by official capacity. Persons held differ from the total in crim_pris_age in two cases: Estonia 2013 (3,023 against 3,123) and Croatia 2011 (5,084 against 5,064). The total in `prisoners` is from crim_pris_age.
 - Share held before trial: held before trial divided by held before trial plus sentenced, Eurostat's method. It equals Eurostat's published share for EU countries except Spain in 2021-2023 (17.5, 17.6 and 18.9), where Eurostat's share does not fit its own current counts. Blank where the number sentenced is missing (Cyprus from 2020).
 - EU total: sum of today's 27 members, with a missing country (Belgium 2014 and 2016, Slovenia 2017) at its last available figure. It matches the EU series in Eurostat's article https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Prison_statistics (about 509,000 and 113 per 100,000 in 2024) in every year but 2011 and 2013, where the two cases above make a difference of 20 and 100 people.

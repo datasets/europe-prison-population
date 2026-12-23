@@ -1,7 +1,7 @@
 {
   "name": "europe-prison-population",
   "title": "Prison Population by Country in Europe",
-  "description": "Türkiye has about 384,000 people in prison, more than twice as many as Germany and France together. Number of prisoners and rate per 100,000 people in 37 European countries since 2008, with prison places, women, and people held before trial.",
+  "description": "Türkiye had about 384,000 people in prison at the end of 2024, more than twice as many as Germany and France together. Number of prisoners and rate per 100,000 people in 37 European countries since 2008, with prison places, women, and people held before trial.",
   "keywords": [
     "prison population by country",
     "prison population in europe",
@@ -121,7 +121,7 @@
           {
             "name": "women",
             "type": "integer",
-            "description": "Women and girls among the prisoners. Blank where Eurostat has no figure, as for Germany since 2016."
+            "description": "Women and girls among the prisoners. Where Eurostat's total for women leaves out girls or adult women (mostly 2009 to 2012), DataHub adds the two groups. Blank where Eurostat has no figure, as for Germany since 2016."
           },
           {
             "name": "women_share",
