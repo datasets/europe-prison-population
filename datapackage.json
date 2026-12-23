@@ -1,0 +1,562 @@
+{
+  "name": "europe-prison-population",
+  "title": "Prison Population by Country in Europe",
+  "description": "Türkiye has about 384,000 people in prison, more than twice as many as Germany and France together. Number of prisoners and rate per 100,000 people in 37 European countries since 2008, with prison places, women, and people held before trial.",
+  "keywords": [
+    "prison population by country",
+    "prison population in europe",
+    "incarceration rate by country europe",
+    "prisoners per 100,000 people",
+    "turkey prison population",
+    "sweden prison population",
+    "prison overcrowding europe",
+    "women in prison by country",
+    "pre-trial detention europe",
+    "eurostat prison statistics"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Eurostat data: reuse allowed if the source is credited. Eurostat applies CC BY 4.0 to its editorial content.",
+      "path": "https://ec.europa.eu/eurostat/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Prisoners by age and sex (crim_pris_age)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_pris_age/default/table"
+    },
+    {
+      "title": "Eurostat, Prison capacity and number of persons held (crim_pris_cap)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_pris_cap/default/table"
+    },
+    {
+      "title": "Eurostat, Prisoners by legal status of the trial process (crim_pris_tri)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_pris_tri/default/table"
+    },
+    {
+      "title": "Eurostat, Prison population 1993-2007 (crim_pris_pop)",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/crim_pris_pop/default/table"
+    },
+    {
+      "title": "Eurostat, Population on 1 January (demo_pjan), for the EU rate",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 450,
+    "gate": {
+      "resources": {
+        "prisoners": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0.02,
+          "minRows": 600
+        },
+        "prisoners-1993-2007": {
+          "key": [
+            "country",
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 480
+        },
+        "eu-total": {
+          "key": [
+            "year"
+          ],
+          "dateField": "year",
+          "maxKeyLoss": 0,
+          "minRows": 17
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "prisoners",
+      "path": "data/prisoners.csv",
+      "title": "Prisoners, rate, women, people held before trial and prison places, by country and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's country code. Greece is EL, not GR."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the count. Most countries count on 31 December; see the README for those that do not."
+          },
+          {
+            "name": "prisoners",
+            "type": "integer",
+            "description": "People held in prison on the day of the count, including those held before trial. People detained only over their immigration status should not be counted."
+          },
+          {
+            "name": "prisoners_per_100000",
+            "type": "number",
+            "description": "Prisoners per 100,000 people living in the country on 1 January. Calculated by Eurostat. Blank where Eurostat has no rate."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women and girls among the prisoners. Blank where Eurostat has no figure, as for Germany since 2016."
+          },
+          {
+            "name": "women_share",
+            "type": "number",
+            "description": "Women and girls as a percentage of all prisoners. Calculated by DataHub."
+          },
+          {
+            "name": "held_before_trial",
+            "type": "integer",
+            "description": "Prisoners held before trial. Countries draw this line differently."
+          },
+          {
+            "name": "held_before_trial_share",
+            "type": "number",
+            "description": "Prisoners held before trial as a percentage of those held before trial plus those sentenced, which is Eurostat's method. Calculated by DataHub."
+          },
+          {
+            "name": "official_capacity",
+            "type": "integer",
+            "description": "Number of places the prisons are meant to have without overcrowding."
+          },
+          {
+            "name": "occupancy_rate",
+            "type": "number",
+            "description": "Prisoners per 100 official places. Above 100 means more prisoners than places. Calculated by DataHub."
+          }
+        ]
+      }
+    },
+    {
+      "name": "prisoners-1993-2007",
+      "path": "data/prisoners-1993-2007.csv",
+      "title": "Prisoners by country, 1993 to 2007, on older definitions",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "Eurostat's country code. Greece is EL, not GR."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the count."
+          },
+          {
+            "name": "prisoners",
+            "type": "integer",
+            "description": "People in prison. Eurostat says these figures use different definitions and cannot be compared directly with those from 2008."
+          }
+        ]
+      }
+    },
+    {
+      "name": "eu-total",
+      "path": "data/eu-total.csv",
+      "title": "Prisoners in the 27 EU countries together",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the count."
+          },
+          {
+            "name": "prisoners",
+            "type": "integer",
+            "description": "Sum of the 27 countries that are EU members today, in every year. Calculated by DataHub."
+          },
+          {
+            "name": "prisoners_per_100000",
+            "type": "number",
+            "description": "Prisoners per 100,000 people living in those countries on 1 January. Calculated by DataHub."
+          },
+          {
+            "name": "carried_forward",
+            "type": "string",
+            "description": "Countries with no figure that year, for which the last available figure is used, as Eurostat does."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "rate-since-2008",
+      "title": "Türkiye's prison population has risen from 163 to 449 per 100,000 people since 2009, while Estonia's has more than halved",
+      "description": "Prisoners per 100,000 people. Türkiye's figures start in 2009. Its fall in 2023 followed a measure that counted time on Covid leave towards prison sentences.",
+      "resources": [
+        "prisoners"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 400,
+        "padding": {
+          "left": 5,
+          "top": 10,
+          "right": 10,
+          "bottom": 5
+        },
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Türkiye",
+                "Poland",
+                "Estonia",
+                "Sweden",
+                "Netherlands"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.prisoners_per_100000) && datum.prisoners_per_100000 !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.prisoners_per_100000)",
+            "as": "rate"
+          },
+          {
+            "calculate": "toNumber(datum.prisoners)",
+            "as": "people"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "scale": {
+                  "nice": false,
+                  "zero": false,
+                  "padding": 0
+                },
+                "axis": {
+                  "title": "Year",
+                  "format": "d",
+                  "tickCount": 8,
+                  "tickMinStep": 1,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "rate",
+                "type": "quantitative",
+                "scale": {
+                  "domainMin": 0,
+                  "nice": 5
+                },
+                "axis": {
+                  "title": "Prisoners per 100,000 people",
+                  "format": "d",
+                  "tickCount": 5
+                }
+              },
+              "detail": {
+                "field": "country",
+                "type": "nominal"
+              },
+              "strokeWidth": {
+                "condition": {
+                  "test": "datum.country == 'Türkiye'",
+                  "value": 3
+                },
+                "value": 1.8
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Türkiye'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "rate",
+                  "type": "quantitative",
+                  "title": "Prisoners per 100,000 people",
+                  "format": ".0f"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "Prisoners",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "yr",
+                    "as": "last"
+                  }
+                ],
+                "groupby": [
+                  "country"
+                ]
+              },
+              {
+                "filter": "datum.yr == datum.last"
+              },
+              {
+                "calculate": "datum.country == 'Estonia' ? datum.rate + 9 : datum.country == 'Sweden' ? datum.rate - 7 : datum.rate",
+                "as": "spot"
+              },
+              {
+                "calculate": "datum.country + ' ' + format(datum.rate, '.0f')",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 13
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "spot",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "label"
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Türkiye'",
+                  "value": "#111827"
+                },
+                "value": "#6b7280"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rate-by-country",
+      "title": "Türkiye has 449 prisoners per 100,000 people. None of the other countries here reaches 200",
+      "description": "Prisoners per 100,000 people in 2024, or the year shown. Liechtenstein, with 77 prisoners, is left out, and so is Bosnia and Herzegovina, which has no recent rate.",
+      "resources": [
+        "prisoners"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 680,
+        "transform": [
+          {
+            "filter": "isValid(datum.prisoners_per_100000) && datum.prisoners_per_100000 !== ''"
+          },
+          {
+            "filter": "datum.country != 'Liechtenstein'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.prisoners_per_100000)",
+            "as": "rate"
+          },
+          {
+            "calculate": "toNumber(datum.prisoners)",
+            "as": "people"
+          },
+          {
+            "filter": "datum.yr >= 2020"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "own_latest"
+              }
+            ],
+            "groupby": [
+              "country"
+            ]
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "latest"
+              }
+            ]
+          },
+          {
+            "filter": "datum.yr == datum.own_latest"
+          },
+          {
+            "calculate": "datum.yr == datum.latest ? datum.country : datum.country + ' (' + datum.yr + ')'",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "label",
+            "type": "nominal",
+            "sort": {
+              "field": "rate",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "ticks": false,
+              "domain": false,
+              "labelPadding": 8,
+              "labelLimit": 200
+            }
+          },
+          "x": {
+            "field": "rate",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "title": "Prisoners per 100,000 people",
+              "format": "d",
+              "tickCount": 5,
+              "orient": "bottom"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.country == 'Türkiye'",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "country",
+                  "type": "nominal",
+                  "title": "Country"
+                },
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "rate",
+                  "type": "quantitative",
+                  "title": "Prisoners per 100,000 people",
+                  "format": ".0f"
+                },
+                {
+                  "field": "people",
+                  "type": "quantitative",
+                  "title": "Prisoners",
+                  "format": ","
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 12
+            },
+            "encoding": {
+              "text": {
+                "field": "rate",
+                "type": "quantitative",
+                "format": ".0f"
+              },
+              "color": {
+                "value": "#374151"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
